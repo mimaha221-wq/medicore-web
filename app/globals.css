@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* MediCore design tokens (approved visual direction). */
+@theme {
+  --color-navy-900: #0A1A3A;
+  --color-navy-800: #11264D;
+  --color-navy-700: #1C3767;
+  --color-blue-600: #1D63D6;
+  --color-blue-700: #1A55B8;
+  --color-sky-400: #6FB1F2;
+  --color-ice: #EAF2FE;
+  --color-blue-100: #D6E6FD;
+  --color-blue-50: #F2F7FF;
+  --color-page: #F3F7FD;
+  --color-ink: #0F1B33;
+  --color-ink-2: #34425E;
+  --color-muted: #54627C;
+  --color-line: #E2E9F3;
+
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-urdu: var(--font-jakarta), var(--font-naskh), "Noto Naskh Arabic", sans-serif;
+  --font-nastaliq: var(--font-nastaliq), "Noto Nastaliq Urdu", var(--font-naskh), serif;
+
+  --radius-card: 16px;
+  --radius-ctl: 10px;
+  --shadow-card: 0 1px 2px rgba(15, 27, 51, .04), 0 4px 16px rgba(15, 27, 51, .05);
+  --shadow-pop: 0 12px 40px rgba(10, 26, 58, .18);
+}
+
+html { background: var(--color-page); color: var(--color-ink); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+html[lang="ur"] body { font-family: var(--font-urdu); line-height: 1.75; }
+/* Urdu headings use Nastaliq; it needs extra line height. */
+html[lang="ur"] .title-font { font-family: var(--font-nastaliq); line-height: 2; letter-spacing: 0; font-weight: 700; }
+/* Numbers, ids and codes stay Latin and left-to-right inside Urdu text. */
+.ltr-text { direction: ltr; unicode-bidi: isolate; font-family: var(--font-sans); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 3px solid var(--color-sky-400); outline-offset: 2px; border-radius: 6px; }
+
+@keyframes mc-shimmer { 0% { background-position: -400px 0 } 100% { background-position: 400px 0 } }
+.skeleton {
+  background: linear-gradient(90deg, #E9EFF8 0, #F5F8FD 40%, #E9EFF8 80%);
+  background-size: 800px 100%;
+  animation: mc-shimmer 1.4s linear infinite;
+  border-radius: 8px;
+}
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
