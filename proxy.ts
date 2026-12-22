@@ -43,7 +43,7 @@ export function proxy(req: NextRequest) {
     url.search = "";
     return NextResponse.redirect(url);
   }
-  if (!signedIn && rest !== "/sign-in") {
+  if (!signedIn && rest !== "/sign-in" && rest !== "/demo") {
     const url = req.nextUrl.clone();
     url.pathname = `/${first}/sign-in`;
     url.search = "";
